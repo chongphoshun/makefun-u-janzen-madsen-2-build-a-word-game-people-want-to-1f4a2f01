@@ -76,6 +76,9 @@ function worldTests() {
   check('grid still has 24 tiles after refill', world.state.tiles.length === 24 && world.state.tiles.every((t) => !t.gone));
   check('best word recorded', world.state.bestWord.word === found.word);
   check('grid still has a playable word after refill', !!world.findPlayableWord());
+  const afterRefill = world.findPlayableWord();
+  check('refill re-plants a 7+ letter word (GOLD stays reachable after a smelt)',
+    afterRefill && afterRefill.word.length >= 7, afterRefill ? afterRefill.word : 'none');
 
   // A wrong word: furnace cools, streak breaks, no score.
   const triple = findInvalidTriple(world);
@@ -107,6 +110,21 @@ function worldTests() {
     if (hot.state.molten) moltenSeen = true;
   }
   check('furnace goes MOLTEN after enough smelts', moltenSeen, `heat ${hot.state.heat}, smelts ${hot.state.wordsSmelted}`);
+
+  // GOLD must not need a 13-smelt hunt: from a fresh board, a 7+ letter
+  // word is smeltable within the first three smelts (v2 re-plant fix).
+  // (A 7-letter word with a rare letter forges PLATINUM, not GOLD, so the
+  // check is on the word length, not the ingot tier.)
+  const goldHunt = createWorld(createRandom(1));
+  let longestSmelted = 0;
+  for (let i = 0; i < 3; i += 1) {
+    const f = goldHunt.findPlayableWord();
+    if (!f) break;
+    longestSmelted = Math.max(longestSmelted, f.word.length);
+    smeltFound(goldHunt, f);
+    if (longestSmelted >= 7) break;
+  }
+  check('a 7+ letter word smelts within 3 smelts of opening', longestSmelted >= 7, `longest ${longestSmelted} letters`);
 
   // Rounds advance on the timer; the game ends after round 6.
   const timed = createWorld(createRandom(3));

@@ -194,6 +194,14 @@ export function createWorld(random) {
       }
     }
     state.tiles = next;
+    // A refill is a fresh board, so it gets fresh planted words too — but
+    // only when the refill did not already deal a 7-letter word of its own:
+    // the opening board plants one, and without this a refill almost never
+    // holds one, so GOLD was reachable only on the first board and shot 3
+    // needed 13 smelts to hunt one down. Planting here makes GOLD reachable
+    // on every board, in live play as well as in screenshots.
+    const longest = findPlayableWord(state);
+    if (!longest || longest.word.length < 7) plantWords();
   }
 
   function reset() {

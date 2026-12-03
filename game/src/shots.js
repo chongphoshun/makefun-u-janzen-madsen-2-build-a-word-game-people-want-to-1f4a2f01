@@ -68,7 +68,7 @@ export function stageShot(name, world) {
   world.reset();
   if (name === '2') {
     jumpToRound(world, 3);
-    smeltMany(world, 4);
+    smeltMany(world, 5);
     // Leave a word mid-trace: the trail, the letters, the choice in progress.
     const found = world.findPlayableWord();
     if (found) {
@@ -81,11 +81,12 @@ export function stageShot(name, world) {
   }
   if (name === '3') {
     jumpToRound(world, 3);
-    smeltMany(world, 4);
-    // Hunt a 7+ letter GOLD word: each short smelt refills tiles and deals
-    // a fresh chance. The GOLD smelt is last, so its feedback is on screen.
+    smeltMany(world, 2);
+    // Hunt a 7+ letter GOLD word. Every refill now re-plants a 7-letter
+    // word when the board has none, so the GOLD smelt is normally the very
+    // next word — the streak stays small instead of the 13 v1 needed.
     let gold = null;
-    for (let attempt = 0; attempt < 25 && !gold; attempt += 1) {
+    for (let attempt = 0; attempt < 8 && !gold; attempt += 1) {
       const found = world.findPlayableWord();
       if (found && found.word.length >= 7) {
         for (const index of found.path) {
@@ -113,10 +114,10 @@ export function stageShot(name, world) {
     }
     return { screen: SCREEN_OVER, best: world.state.score };
   }
-  // Shot 1 (and any unknown name): how-to-play. Three real smelts first so
-  // the HUD shows real numbers, then a demo word traced on the grid while
-  // the rules band explains the game.
-  smeltMany(world, 3);
+  // Shot 1 (and any unknown name): how-to-play. Six real smelts first so
+  // the HUD shows real numbers and LAST SMELTS is full, then a demo word
+  // traced on the grid while the rules band explains the game.
+  smeltMany(world, 6);
   const found = world.findPlayableWord();
   if (found) {
     for (const index of found.path) {

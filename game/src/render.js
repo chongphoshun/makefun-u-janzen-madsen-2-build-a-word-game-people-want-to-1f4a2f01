@@ -93,12 +93,9 @@ export function createRenderer(canvas) {
       ? `STREAK ×${state.streak} · BEST "${state.bestWord.word}" ${state.bestWord.points} PTS`
       : `STREAK ×${state.streak} · BEST —`;
     ctx.fillText(bestWord, 1256, 50);
-    if (screen === SCREEN_TITLE) {
-      ctx.textAlign = 'center';
-      ctx.fillStyle = PALETTE.gold;
-      ctx.font = `700 13px ${FONT}`;
-      ctx.fillText('BEST ' + (best || 0).toLocaleString('en-US'), 700, 50);
-    }
+    // (No separate BEST line on the title screen: the staged score already
+    // is the best, so a second copy of the same number only clutters the
+    // centre of the HUD.)
   }
 
   function drawWordBand(state, screen) {
@@ -217,6 +214,17 @@ export function createRenderer(canvas) {
     ctx.beginPath();
     ctx.roundRect(barX, barY, heatW, 26, 6);
     ctx.fill();
+    // Embers rising over the bar — drawn BEFORE the label, so the label
+    // text always sits on top of the dots instead of a dot crossing it.
+    for (const ember of EMBERS) {
+      const rise = ((state.elapsed * ember.speed + ember.phase * 40) % 60) / 60;
+      const ex = barX + ember.x * barW;
+      const ey = barY + 24 - rise * 46;
+      ctx.fillStyle = `rgba(255, ${140 + Math.floor(80 * (1 - rise))}, 40, ${0.85 - rise * 0.6})`;
+      ctx.beginPath();
+      ctx.arc(ex, ey, ember.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
     // Light text with a dark stroke: readable over the orange fill AND over
     // the empty dark part of the bar (dark text vanished there at low heat).
     const heatLabel = `HEAT ${Math.round(state.heat)} / 100`;
@@ -228,16 +236,6 @@ export function createRenderer(canvas) {
     ctx.fillStyle = '#fff3d6';
     ctx.fillText(heatLabel, barX + barW / 2, barY + 19);
     ctx.textAlign = 'left';
-    // Embers rising over the bar.
-    for (const ember of EMBERS) {
-      const rise = ((state.elapsed * ember.speed + ember.phase * 40) % 60) / 60;
-      const ex = barX + ember.x * barW;
-      const ey = barY + 24 - rise * 46;
-      ctx.fillStyle = `rgba(255, ${140 + Math.floor(80 * (1 - rise))}, 40, ${0.85 - rise * 0.6})`;
-      ctx.beginPath();
-      ctx.arc(ex, ey, ember.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
     // Ingot rack: four ingots with counts.
     const rackY = y + 106;
     TIER_ORDER.forEach((tier, i) => {

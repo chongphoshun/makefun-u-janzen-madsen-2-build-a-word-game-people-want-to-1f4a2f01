@@ -80,13 +80,23 @@ export function stageShot(name, world) {
     return { screen: SCREEN_PLAY, best: world.state.score };
   }
   if (name === '3') {
-    jumpToRound(world, 3);
-    smeltMany(world, 2);
+    jumpToRound(world, 4);
+    // Round 4, not 3: shot 2 already plays round 3 with the same seed, so
+    // staging shot 3 in round 3 re-dealt the same words and the two frames
+    // came out near-identical (same LAST SMELTS list). Round 4 re-deals a
+    // fresh grid, so the GOLD moment reads as a different, later moment.
+    // Five warm-up smelts first, so LAST SMELTS is full and the score is
+    // already dense when the GOLD lands — v2 had only 3 smelts total,
+    // score 93 and two empty rows, and 4 warm-ups in round 4 still only
+    // reached 177. The GOLD is then the 6th smelt (streak ×6), the cap
+    // v3 holds itself to; the hunt below never smelts past 6 total.
+    smeltMany(world, 5);
     // Hunt a 7+ letter GOLD word. Every refill now re-plants a 7-letter
     // word when the board has none, so the GOLD smelt is normally the very
-    // next word — the streak stays small instead of the 13 v1 needed.
+    // next word. The hunt is capped at 6 smelts total: if a hunt step has
+    // to smelt a short word instead, the streak never runs past ×6.
     let gold = null;
-    for (let attempt = 0; attempt < 8 && !gold; attempt += 1) {
+    for (let attempt = 0; attempt < 3 && !gold && world.state.wordsSmelted < 6; attempt += 1) {
       const found = world.findPlayableWord();
       if (found && found.word.length >= 7) {
         for (const index of found.path) {
@@ -99,7 +109,7 @@ export function stageShot(name, world) {
         smeltOne(world, 3);
       }
     }
-    if (!gold) {
+    if (!gold && world.state.wordsSmelted < 6) {
       // No 7-letter word turned up: smelt the longest word there is instead.
       smeltOne(world, 5);
     }

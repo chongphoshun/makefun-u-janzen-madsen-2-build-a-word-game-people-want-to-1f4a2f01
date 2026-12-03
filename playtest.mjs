@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createRandom } from './game/src/random.js';
 import { createWorld, EVENT_OVER, EVENT_ROUND, EVENT_SMELT, EVENT_WRONG } from './game/src/world.js';
+import { stageShot } from './game/src/shots.js';
 import { isValidWord, WORDS } from './game/src/words.js';
 import { GRID, ROUND, STEP } from './game/src/config.js';
 
@@ -125,6 +126,18 @@ function worldTests() {
     if (longestSmelted >= 7) break;
   }
   check('a 7+ letter word smelts within 3 smelts of opening', longestSmelted >= 7, `longest ${longestSmelted} letters`);
+
+  // Shot 3 staging (the GOLD moment, v3): dense but small-streak — 6
+  // smelts, the last one a 7+ letter GOLD, streak capped at ×6, score 200+.
+  // Staged in round 4 so its frame differs from shot 2 (round 3, same seed).
+  const shot3 = createWorld(createRandom(1));
+  stageShot('3', shot3);
+  const lastSmelt = shot3.state.foundWords[0];
+  check('shot 3 stages 6 smelts with a 7+ letter GOLD last and streak ≤6',
+    shot3.state.wordsSmelted === 6 && shot3.state.streak <= 6 && lastSmelt && lastSmelt.tier === 'GOLD' && lastSmelt.word.length >= 7,
+    `${shot3.state.wordsSmelted} smelts, streak ×${shot3.state.streak}, last "${lastSmelt ? lastSmelt.word : 'none'}" ${lastSmelt ? lastSmelt.tier : ''}`);
+  check('shot 3 score is dense (200+)', shot3.state.score >= 200, `score ${shot3.state.score}`);
+  check('shot 3 plays round 4, not round 3', shot3.state.round === 4, `round ${shot3.state.round}`);
 
   // Rounds advance on the timer; the game ends after round 6.
   const timed = createWorld(createRandom(3));

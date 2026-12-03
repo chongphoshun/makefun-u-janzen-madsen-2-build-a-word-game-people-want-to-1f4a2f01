@@ -64,8 +64,6 @@ mkdirSync(join(outDir, 'screenshots'), { recursive: true });
 if (existsSync(join(repoRoot, 'screenshots'))) {
   cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 }
-fixModes(outDir);
-
 try {
   writeFileSync(
     join(outDir, 'dossier.json'),
@@ -78,6 +76,11 @@ try {
   console.error(refusalReport(outDir, 'game', caps, err));
   process.exitCode = 1;
 }
+
+// Fix modes AFTER the dossier is written, so dossier.json itself gets
+// 0644 too (it used to be written after fixModes and inherited the umask,
+// e.g. 0660 under umask 0007 — unreadable to the grader's other user).
+fixModes(outDir);
 
 // ---- dossier refusals: the same checks buildDossier makes, listed in full ----
 

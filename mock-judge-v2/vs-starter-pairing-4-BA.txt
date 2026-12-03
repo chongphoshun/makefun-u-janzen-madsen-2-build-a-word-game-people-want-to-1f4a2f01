@@ -1,0 +1,3 @@
+Verdict: B
+Margin: 5
+Criterion 1 is decisive on its own: Game A's screenshots contain no letters, words, or wordplay whatsoever, so a block-dodging arcade starter cannot qualify as a word game under this bounty. Game B is a Boggle-style grid with its own identity — smelting words into tiered ingots, a heat/furnace mechanic, streak multipliers, planted seven-letter words for depth, and per-move feedback visible in every shot. It also wins on polish (consistent HUD, glowing word trails, compact results strip), original look (industrial forge theme, not a Wordle/Boggle clone), and clean per-file structure, making it overwhelming across all five criteria.

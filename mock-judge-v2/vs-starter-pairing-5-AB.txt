@@ -1,0 +1,4 @@
+Verdict: A
+Margin: 5
+
+Game B is not a word game at all — no letters, no words, no wordplay — so it fails criterion 1 outright and cannot win. Game A shows a complete, playable word game in every shot: a 6x4 letter grid with traced words, tiered ingot scoring, heat/streak mechanics, per-guess feedback, and a results state, plus an original furnace/smelting identity with clean readable tiles. Its structure is also well split with clear systems (seeded grid, dictionary, smelting, rounds), making this an overwhelming win.

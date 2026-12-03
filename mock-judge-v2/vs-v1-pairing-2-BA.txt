@@ -1,0 +1,5 @@
+Verdict: B
+
+Margin: 3
+
+B's screenshots show the deeper game working end-to-end: the HUD is denser and more readable (six smelts on shot 1, GOLD ×5 / PLATINUM ×1 racks), and crucially the mid-game shots show long GOLD words (TYPICAL, FREEDOM) alongside PLATINUM hits, proving the twist stays live past the opening board — the refill re-plant rule is directly visible in the evidence. A's shots read as if the gold vein dried up (BRONZE ×117 in the results rack), which undercuts the "depth" story. Both share an identical, polished look and structure, and B also carries the stronger verification record (35/35 checks including GOLD smeltable within 3 smelts), so B wins on completeness, fun/depth, and proof density without losing anything else.

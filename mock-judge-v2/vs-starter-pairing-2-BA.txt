@@ -1,0 +1,3 @@
+Verdict: B
+Margin: 5
+Game A is not a word game at all — no letters, words, or wordplay in any shot, so it fails criterion 1 outright. Game B is a real, complete word game: a Boggle-style grid drag-and-spell loop with an original "smelting/furnace" twist (ingot tiers, heat, streak, wrong-word cooling), readable per-move feedback traced through all shots from how-to-play to a compact results strip. It also wins on polish (always-on HUD, glowing word trails, thematic steel/foundry look) and on structure (seeded RNG, planted words, per-file systems, 35/35 headless checks). Every criterion goes decisively to B.

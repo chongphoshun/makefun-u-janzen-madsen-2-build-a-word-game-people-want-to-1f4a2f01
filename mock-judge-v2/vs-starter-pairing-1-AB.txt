@@ -1,0 +1,4 @@
+Verdict: A
+Margin: 5
+
+Block Dodger contains no letters, words, or wordplay anywhere in its screenshots, so it fails criterion 1 outright and cannot win a word-game bounty. Word Foundry is a complete, original boggle-style game with its own foundry/ingot theme, per-move feedback (smelt scores, ingot tiers, heat, streaks), and a full readable end-of-round results strip, all visible without modals. Its documented structure (per-system modules, seeded boards, planted words, 35/35 playtests) matches what's shown, giving it a clean sweep on every criterion.

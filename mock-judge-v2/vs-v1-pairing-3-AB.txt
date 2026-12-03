@@ -1,0 +1,4 @@
+Verdict: A
+Margin: 2
+
+Both versions show a complete, playable word game with identical structure and polish, so the decision comes down to what the screenshots prove. v2's refill fix makes GOLD/PLATINUM words demonstrably reachable throughout — its racks (GOLD ×5 in shot 1, GOLD ×3/PLATINUM ×2 mid-round, GOLD ×158/PLATINUM ×22 at endgame) show sustained depth, whereas v1's endgame rack of BRONZE ×117/SILVER ×45 reveals late boards degraded into short-word grinding, undermining the fun+depth claim. v2 also stages denser, more readable proof per shot (six smelt history entries, nontrivial words like JANUARY/FORTUNE/TYPICAL in shot 1, and a live streak in the smelt moment). With structure and feel tied, the visible evidence of consistent high-tier scoring across all rounds gives v2 the edge.

@@ -1,0 +1,4 @@
+Verdict: A
+Margin: 5
+
+Game B fails criterion 1 outright — it's a block dodger with no letters, words, or wordplay anywhere, so it cannot win a word-game bounty. Game A is a complete, playable Boggle-style word-forging game visible in full across all four shots: letter grid with traced words, tiered ingot scoring, heat/streak feedback on every smelt, and a results strip. It also wins on depth (planted words, molten multiplier, heat penalty), polish (persistent HUD, feedback on every move, compact results), and structure (clearly split seeded-RNG, dictionary, grid, scoring, and round systems with 35/35 passing checks).

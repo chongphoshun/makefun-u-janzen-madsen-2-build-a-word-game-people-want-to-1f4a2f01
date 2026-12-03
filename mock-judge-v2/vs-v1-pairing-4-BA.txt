@@ -1,0 +1,4 @@
+Verdict: B
+Margin: 3
+
+Both versions are visually identical games — a complete, readable 6x4 letter-tracing word game with tiered ingots, heat, streaks, and a results strip — so criterion 1, 4, and 5 are effectively tied. What decides it is depth proven on-screen: v2's shots show GOLD being smelted in round 3 and a final rack of GOLD ×158 / PLATINUM ×22, while v1's endgame devolves into BRONZE ×117 — the refill fix means the high-tier scoring loop stays alive across all six rounds, which is exactly what the shots demonstrate. v2 also stages denser, more convincing evidence (6-entry smelt log in shot 1, streak continuity in shot 3, and 35 vs 33 headless checks including a "GOLD smeltable within 3 smelts" guarantee), so it reads as the more fun, more playable version of the same idea.

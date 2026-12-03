@@ -1,0 +1,4 @@
+Verdict: A
+Margin: 4
+
+Both games are clearly complete, playable word games with a strong original "smelting/furnace" identity, readable glow trails on every staged word, and disciplined per-system source structure — so the deciding evidence is what the screenshots *prove* over time. v2's boards show sustained depth all six rounds: JANUARY/FORTUNE/REQUIRE/PROGRAM/THROUGH, GOLD ×158 / PLATINUM ×22, and a 10,134-point run with a 30-streak, versus v1's endgame of DIM/EVEN/TOP/ARK and BRONZE ×117 — proof that GOLD evaporates once the opening board is used up. v2's refill re-planting of 7-letter words fixes exactly that, and its denser HUD (heat state, streak, best word always legible) makes every smelt's cause and reward readable at a glance; the margin stays below overwhelming only because the look, rules,

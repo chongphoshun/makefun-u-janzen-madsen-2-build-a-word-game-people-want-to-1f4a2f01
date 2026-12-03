@@ -1,0 +1,38 @@
+{
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cached_tokens": 0,
+  "completion_thinking_tokens": 1,
+  "completion_tokens": 123,
+  "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "audio_tokens": 0,
+    "cached_tokens": 0,
+    "reasoning_tokens": 1,
+    "rejected_prediction_tokens": 0
+  },
+  "cost": 1e-05,
+  "credit": 0.02,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1644,
+  "prompt_cache_write_tokens": 0,
+  "prompt_tokens": 1585,
+  "prompt_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "audio_tokens": 0,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "rejected_prediction_tokens": 0
+  },
+  "quota": {
+    "model": "glm-5.3-flash",
+    "percent": 5,
+    "reset_at": "1796353933",
+    "shared_models": []
+  },
+  "total_tokens": 1767
+}
+Verdict: A
+Margin: 5
+
+Game B isn't a word game at all — no letters, words, or wordplay appear in any shot, so it fails criterion 1 outright and cannot win. Game A is a complete, original Boggle-style "smelting" game with visible word tracing, tiered ingot scoring, readable feedback on every move (heat, streak, last smelts), and a full round-to-results arc. With a clean file-split structure, seeded boards, and 38/38 playtest checks, it wins on every criterion by a landslide.
